@@ -10,8 +10,9 @@ public class Drink extends Item {
     public Drink(String size, String flavor) {
         this.size = size;
         this.flavor = flavor;
-    }
+    }//cm
 
+    @Override
     public BigDecimal getPrice() {
         //the price depends on the size so we don't need a price field because it's derived from size.
         switch
