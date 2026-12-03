@@ -7,6 +7,7 @@ public class Sandwich extends Item{
     private String bread;
     private String size;
     private List<Topping>toppings;
+    //all toppings are free except extra meat and cheese
     private boolean toasted;
 
 
