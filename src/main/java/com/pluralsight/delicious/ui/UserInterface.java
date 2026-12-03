@@ -1,5 +1,8 @@
 package com.pluralsight.delicious.ui;
 
+import com.pluralsight.delicious.model.Chips;
+import com.pluralsight.delicious.model.Order;
+
 import java.util.Scanner;
 
 public class UserInterface { static final Scanner scanner = new Scanner(System.in);
@@ -99,8 +102,14 @@ public class UserInterface { static final Scanner scanner = new Scanner(System.i
 
             switch (userChoice) {
                 case 1 -> System.out.println("TODO: Add Sandwich");
-                case 2 -> System.out.println("TODO: Add Drink");
-                case 3 -> System.out.println("TODO: Add Chips");
+                case 2 -> System.out.println("Add Drink: Select size and flavor");
+                case 3 -> {
+                    System.out.println("Add Chips: select chip type\n 1) Cheeto Puffs   2) Chocolate Turtle   3) Shrimp");
+                    userChoice = scanner.nextInt();
+                    if(userChoice==3){
+
+                    }
+                }
                 case 4 -> System.out.println("TODO: Checkout");
                 case 0 -> System.out.println("Returning to Home Screen...");
             }
