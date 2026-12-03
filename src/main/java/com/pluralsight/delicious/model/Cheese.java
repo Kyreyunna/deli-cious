@@ -4,9 +4,13 @@ import java.math.BigDecimal;
 
 public class Cheese implements Topping{
 
+    private String cheese;
+    private String premiumCheese;
+    private int size;
 
     @Override
-    public void addPrice(String topping) {
+    public BigDecimal addPrice(String topping) {
 
+        return null;
     }
 }
