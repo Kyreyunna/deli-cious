@@ -7,7 +7,8 @@ public class App {
 
     public static void main(String[] args) {
 
+        UserInterface userInterface = new UserInterface();
+        userInterface.runHomeScreen();
+        userInterface.runOrderScreen();
     }
-    UserInterface userInterface= new UserInterface();
-//    userInterface.runHomeScreen();
 }

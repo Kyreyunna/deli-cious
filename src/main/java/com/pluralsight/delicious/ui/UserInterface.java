@@ -8,7 +8,7 @@ public class UserInterface { static final Scanner scanner = new Scanner(System.i
         runHomeScreen();
     }
 
-    private static void runHomeScreen() {
+    public static void runHomeScreen() {
         int userChoice;
 
         System.out.println("WELCOME TO DELI-CIOUS");
@@ -79,7 +79,7 @@ public class UserInterface { static final Scanner scanner = new Scanner(System.i
 //        } while (!userChoice.equals("h"));
 //    }
 
-    private static void runOrderScreen() {
+    public static void runOrderScreen() {
         int userChoice;
 
         do {
