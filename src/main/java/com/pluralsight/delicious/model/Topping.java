@@ -10,8 +10,6 @@ public interface Topping {
 //
 /// /      String sauce="";
 /// /      String side="";
-///
-/// @return
 
 BigDecimal addPrice(String topping);// implicitly public and abstract
 }

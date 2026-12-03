@@ -9,8 +9,6 @@ public class Sandwich extends Item{
     private List<Topping>toppings;
     private boolean toasted;
 
-
-
     public String getBread() {
         return bread;
     }

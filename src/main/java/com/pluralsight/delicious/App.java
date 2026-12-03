@@ -12,7 +12,7 @@ public class App {
     private static void runHomeScreen() {
         String userChoice;
 
-        System.out.println("WELCOME TO WORKOUT TRACKER");
+        System.out.println("WELCOME TO DELI-CIOUS");
 
         do {
 
