@@ -11,12 +11,27 @@ public class UserInterface { static final Scanner scanner = new Scanner(System.i
 //        runHomeScreen();
 //    }
 
+    // asks until the user types a whole number
+    private static int promptForInt(String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            try {
+                // return leaves the method, so it leaves the loop too
+                return Integer.parseInt(scanner.nextLine().trim());
+            } catch (NumberFormatException e) {
+                System.out.println("Please enter a whole number, like 12.");
+            }
+        }
+    }
+
+
     public static void runHomeScreen() {
+
         int userChoice;
 
         System.out.println("WELCOME TO DELI-CIOUS");
 
-        try {
+
             do {
 
                 System.out.println("""
@@ -35,56 +50,8 @@ public class UserInterface { static final Scanner scanner = new Scanner(System.i
                 }
 
             } while (userChoice != 0);//removed string
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+
     }
-
-//    private static void addNewWorkout() {
-//
-//        System.out.println("Enter the name of the workout: ");
-//        String workoutName = scanner.nextLine().trim();
-//
-//        System.out.println("Enter the workout type: ");
-//        String workoutType = scanner.nextLine().trim();
-//
-//        System.out.println("Enter the duration in minutes: ");
-//        String durationInMinutes = scanner.nextLine().trim();
-//        int workoutDuration = Integer.parseInt(durationInMinutes);
-//
-//        System.out.printf("Workout information:%n - Name: %s%n - Type: %s%n - Duration: %d minutes", workoutName, workoutType, workoutDuration);
-//
-//        pressEnterToContinue();
-//    }
-
-//    private static void runWorkoutScreen() {
-//        String userChoice;
-//
-//        do {
-//
-//            System.out.println("""
-//                    VIEW WORKOUTS
-//                    (A) View All Workouts
-//                    (Q) View Workouts Under 30 Minutes
-//                    (F) View Favorite Workouts
-//                    (S) Search Workouts
-//                    (H) Return to Home Screen
-//
-//                    Enter your selection:
-//                    """);
-//            userChoice = scanner.nextLine().trim().toLowerCase();
-//
-//            switch (userChoice) {
-//                case "a" -> System.out.println("TODO: viewAllWorkouts()");
-//                case "q" -> System.out.println("TODO: viewQuickWOrkouts()");
-//                case "f" -> System.out.println("TODO: viewFavoriteWorkouts()");
-//                case "s" -> runSearchScreen();
-//                case "h" -> System.out.println("Returning to home screen...");
-//                default -> System.out.println("Invalid input. Please make a selection from the options listed above.");
-//            }
-//
-//        } while (!userChoice.equals("h"));
-//    }
 
     public static void runOrderScreen() {
         int userChoice;
