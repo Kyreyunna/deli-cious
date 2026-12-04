@@ -108,6 +108,7 @@ public class UserInterface { static final Scanner scanner = new Scanner(System.i
                     userChoice = scanner.nextInt();
                     if(userChoice==3){
 
+
                     }
                 }
                 case 4 -> System.out.println("TODO: Checkout");

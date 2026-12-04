@@ -3,6 +3,9 @@ package com.pluralsight.delicious.model;
 import java.math.BigDecimal;
 
 public abstract class Item {
+    public Drink drink;
+    public Chips chips;
+    public Sandwich sandwich;
 //    private final BigDecimal price;
 //
 //    public Item(BigDecimal price) {
