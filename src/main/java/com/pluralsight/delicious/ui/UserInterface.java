@@ -7,33 +7,37 @@ import java.util.Scanner;
 
 public class UserInterface { static final Scanner scanner = new Scanner(System.in);
 
-    {
-        runHomeScreen();
-    }
+//    {
+//        runHomeScreen();
+//    }
 
     public static void runHomeScreen() {
         int userChoice;
 
         System.out.println("WELCOME TO DELI-CIOUS");
 
-        do {
+        try {
+            do {
 
-            System.out.println("""
-                    1) New order
-                    0) Exit
-                    
-                    Enter your selection:
-                    """);
+                System.out.println("""
+                        1) New order
+                        0) Exit
+                        
+                        Enter your selection:
+                        """);
 
-            userChoice = scanner.nextInt();//removed toLowercase and trim
+                userChoice = scanner.nextInt();//removed toLowercase and trim
 
-            switch (userChoice) {
-                case 1 -> runOrderScreen();
-                case 0 -> System.out.println("Goodbye!");
-                default -> System.out.println("Invalid input. Please choose from one of the options listed above.");
-            }
+                switch (userChoice) {
+                    case 1 -> runOrderScreen();
+                    case 0 -> System.out.println("Goodbye!");
+                    default -> System.out.println("Invalid input. Please choose from one of the options listed above.");
+                }
 
-        } while (userChoice != 0);//removed string
+            } while (userChoice != 0);//removed string
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
     }
 
 //    private static void addNewWorkout() {
