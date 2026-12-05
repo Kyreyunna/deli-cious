@@ -1,8 +1,10 @@
 package com.pluralsight.delicious.ui;
 
 import com.pluralsight.delicious.model.Chips;
+import com.pluralsight.delicious.model.Item;
 import com.pluralsight.delicious.model.Order;
 
+import java.util.List;
 import java.util.Scanner;
 
 public class UserInterface { static final Scanner scanner = new Scanner(System.in);
@@ -34,14 +36,9 @@ public class UserInterface { static final Scanner scanner = new Scanner(System.i
 
             do {
 
-                System.out.println("""
-                        1) New order
-                        0) Exit
-                        
-                        Enter your selection:
-                        """);
+                System.out.println("1) New order\n0) Exit");
 
-                userChoice = scanner.nextInt();//removed toLowercase and trim
+                userChoice = promptForInt("Enter your selection: ");//removed toLowercase and trim
 
                 switch (userChoice) {
                     case 1 -> runOrderScreen();
@@ -54,7 +51,9 @@ public class UserInterface { static final Scanner scanner = new Scanner(System.i
     }
 
     public static void runOrderScreen() {
+        Order order = new Order();
         int userChoice;
+        int userChoiceChips;
 
         do {
 
@@ -66,24 +65,24 @@ public class UserInterface { static final Scanner scanner = new Scanner(System.i
                     4) Checkout
                     0) Cancel Order
                     
-                    Enter your selection:
                     """);
 
-            userChoice = scanner.nextInt();
+            userChoice = promptForInt("Enter your selection: ");
 
             switch (userChoice) {
                 case 1 -> System.out.println("TODO: Add Sandwich");
                 case 2 -> System.out.println("Add Drink: Select size and flavor");
                 case 3 -> {
-                    System.out.println("Add Chips: select chip type\n 1) Cheeto Puffs   2) Chocolate Turtle   3) Shrimp");
-                    userChoice = scanner.nextInt();
-                    if(userChoice==3){
-
+                    userChoice = promptForInt("Add Chips: select chip type\n 1) Cheeto Puffs   2) Chocolate Turtle   3) Shrimp");
+                    if(userChoice==1){
+//              In Add Chips, turn the number into a Chips with that type and add it to the order.
+//                userChoiceChips=;
 
                     }
                 }
                 case 4 -> System.out.println("TODO: Checkout");
                 case 0 -> System.out.println("Returning to Home Screen...");
+                default -> System.out.println("Invalid input. Please choose from one of the options listed above.");
             }
         } while (userChoice!=0);
     }

@@ -1,13 +1,18 @@
 package com.pluralsight.delicious.model;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 //holds everything the customer adds, and works out the total
 public class Order {
-    List<Item>items;
+    private List<Item>items = new ArrayList<>();
 
     public Order(List<Item> items) {
         this.items = items;
+    }
+
+    public Order() {
+
     }
 
     public void add(Item item) {
@@ -19,8 +24,8 @@ public class Order {
         BigDecimal total = BigDecimal.ZERO;
         //to get the total I need to loop through the item list and then add each item together?
         for (Item item : items) {
-            total = item.getPrice();
-
+            total = total.add(item.getPrice());
+//      the part before the dot decides which object does the adding
         }
         return total;
     }
