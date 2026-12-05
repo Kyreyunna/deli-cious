@@ -158,9 +158,13 @@ int choiceCheckout=promptForInt("Checkout: would you like to pay and receive rec
     }
 }
 
-private static void displayOrder(Order order){
-order.getItems();
-
+private static void displayOrder(Order order) {
+    System.out.println("---Your Order---");
+//loops through items and for each item it shows the description and the price
+    for (Item item : order.getItems()) {
+        System.out.println(item.getDescription() + " $" + item.getPrice());
+        System.out.println("Total: $" + order.getTotal());
+    }
 }
 
 //    private static void pressEnterToContinue() {

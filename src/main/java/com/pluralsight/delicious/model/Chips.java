@@ -23,4 +23,9 @@ public class Chips extends Item{
     public BigDecimal getPrice() {
         return CHIPS_PRICE;
     }
+
+    @Override
+    public String getDescription() {
+        return "Chips: " + type;
+    }
 }

@@ -35,6 +35,11 @@ public class Drink extends Item {
         }
     }
 
+    @Override
+    public String getDescription() {
+        return "Drink: " + size + flavor;
+    }
+
     public String getSize() {
         return size;
     }

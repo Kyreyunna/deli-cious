@@ -26,6 +26,7 @@ public class Sandwich extends Item{
     }
 
     public List<Topping> getToppings() {
+//  loops over its toppings list adding each topping's name.
         return toppings;
     }
 
@@ -45,5 +46,10 @@ public class Sandwich extends Item{
     public BigDecimal getPrice() {
         //depends on size and toppings
         return null;
+    }
+
+    @Override
+    public String getDescription() {
+        return "";
     }
 }
