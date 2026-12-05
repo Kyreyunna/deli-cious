@@ -10,10 +10,6 @@ import java.util.Scanner;
 
 public class UserInterface { static final Scanner scanner = new Scanner(System.in);
 
-//    {
-//        runHomeScreen();
-//    }
-
     // asks until the user types a whole number
     private static int promptForInt(String prompt) {
         while (true) {
@@ -58,15 +54,7 @@ public class UserInterface { static final Scanner scanner = new Scanner(System.i
 
         do {
 
-            System.out.println("""
-                    
-                    1) Add Sandwich
-                    2) Add Drink
-                    3) Add Chips
-                    4) Checkout
-                    0) Cancel Order
-                    
-                    """);
+            System.out.println(" 1) Add Sandwich 2) Add Drink 3) Add Chips 4) Checkout 0) Cancel Order");
 
             userChoice = promptForInt("Enter your selection: ");
 
@@ -78,7 +66,7 @@ public class UserInterface { static final Scanner scanner = new Scanner(System.i
                 //instead I should use a method here for adding chips to an order
                 addChips(order);
                 }
-                case 4 -> System.out.println("TODO: Checkout");
+                case 4 -> checkout(order);
                 case 0 -> System.out.println("Returning to Home Screen...");
                 default -> System.out.println("Invalid input. Please choose from one of the options listed above.");
             }
@@ -86,8 +74,7 @@ public class UserInterface { static final Scanner scanner = new Scanner(System.i
     }
 
     private static void addChips(Order order){
-        int userChoiceChips=promptForInt("Add Chips: Choose a chip type");
-        System.out.println("1) Cheeto Puffs   2) Chocolate Turtle   3) Shrimp");
+        int userChoiceChips=promptForInt("Add Chips: Choose a chip type\n 1) Cheeto Puffs   2) Chocolate Turtle   3) Shrimp\n");
         String chipType = null;
         //The switch stores the choice
         switch(userChoiceChips){
@@ -103,8 +90,7 @@ public class UserInterface { static final Scanner scanner = new Scanner(System.i
     }
 
     private static void addDrink(Order order){
-        int choiceDrink=promptForInt("Add Drink: Choose a drink flavor");
-        System.out.println("1) Melon soda   2) Lychee soda    3) Strawberry soda");
+        int choiceDrink=promptForInt("Add Drink: Choose a drink flavor\n 1) Melon soda   2) Lychee soda    3) Strawberry soda\n");
         String drinkFlavor = null;
         //The switch stores the choice
         switch(choiceDrink){
@@ -114,8 +100,7 @@ public class UserInterface { static final Scanner scanner = new Scanner(System.i
             default -> System.out.println("Please choose a drink flavor from the options");
         }
 
-        int userChoiceChips=promptForInt("Add Drink: Choose a drink size");
-        System.out.println("1) Large   2) Medium   3) Small");
+        int userChoiceChips=promptForInt("Add Drink: Choose a drink size\n 1) Large   2) Medium   3) Small\n");
         String drinkSize = null;
         //The switch stores the choice
         switch(userChoiceChips){
@@ -159,6 +144,24 @@ public class UserInterface { static final Scanner scanner = new Scanner(System.i
 //        }
 //
 //    }
+
+private static void checkout(Order order) {
+    displayOrder(order);
+// As a customer, I want to checkout so that I can then see the items in the current order.
+// asks would you like to pay and receive receipt or cancel order
+int choiceCheckout=promptForInt("Checkout: would you like to pay and receive receipt or cancel order?\n 1)Pay 2)Cancel Order\n");
+//    String choiceCheckout = null;
+    switch (choiceCheckout){
+        case 1-> System.out.println("TODO: save receipt");
+        case 2-> System.out.println("Order cancelled");
+        default -> System.out.println("Invalid input. Please choose from the options");
+    }
+}
+
+private static void displayOrder(Order order){
+order.getItems();
+
+}
 
 //    private static void pressEnterToContinue() {
 //        System.out.println();

@@ -30,9 +30,11 @@ public class Order {
         return total;
     }
 
+    public List<Item> getItems() {
+        return items;
+    }
 
-
-//        try {
+    //        try {
 //        BigDecimal price = drink.getPrice();
 //        System.out.println("Price: " + price);
 //    } catch (IllegalStateException e) {
