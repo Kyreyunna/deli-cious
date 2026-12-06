@@ -3,10 +3,20 @@ package com.pluralsight.delicious.model;
 import java.math.BigDecimal;
 
 public class OtherTopping implements Topping{
-    private int size;
+    private final String name;
+
+    public OtherTopping(String name) {
+        this.name = name;
+    }
 
     @Override
-    public BigDecimal addPrice(String topping) {
-        return BigDecimal.valueOf( 0);
+    public String getName() {
+        return name;
+    }
+
+    @Override
+    public BigDecimal getPrice(int size) {
+        //other toppings are free
+        return BigDecimal.ZERO;
     }
 }
