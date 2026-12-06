@@ -8,6 +8,8 @@ import java.util.Scanner;
 public class UserInterface {
     static final Scanner scanner = new Scanner(System.in);
 
+
+
     // asks until the user types a whole number
     private static int promptForInt(String prompt) {
         while (true) {
