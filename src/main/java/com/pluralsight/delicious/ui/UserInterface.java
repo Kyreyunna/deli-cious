@@ -38,6 +38,26 @@ public class UserInterface {
             System.out.println("Please choose a number from " + low + " to " + high + ".");
         }
     }
+//each topping will use this method so there's no need to write a "show the list and read a pick" method for each kind of topping
+    private static String chooseOption(String title, List<String> options ) {
+        System.out.println(title);
+//number holds the menu number for the line about to be printed. It's a counter that
+//starts at 1 and goes up by 1 each time around the loop
+        int number = 1;
+        for (String option : options) {
+            System.out.println(" " + number + ") " + option);
+            number = number + 1;
+        }
+        System.out.println(" 0) Done");
+
+        int choice = promptForChoice("Enter your selection: ", 0, options.size());//returns how many items are on the list. Options is a placeholder name that stands for a different list each time
+        if (choice == 0) {
+            return null;
+        }
+
+        return options.get(choice - 1);
+//It turns the number the customer typed into the name at that spot in the menu, and hands the name back to whoever called chooseOption
+    }
 
 
     public static void runHomeScreen() {
@@ -148,11 +168,51 @@ public class UserInterface {
             case 3 -> size = 12;
         }
 
-        order.add(new Sandwich(bread, size));
+        Sandwich sandwich = new Sandwich(bread, size);
+        addMeats(sandwich);
+        addCheeses(sandwich);
+        addFreeToppings(sandwich, "Add a regular topping: ", REGULAR_TOPPINGS);
+        addFreeToppings(sandwich, "Add a sauce: ", SAUCES);
+        addFreeToppings(sandwich, "Add a side: ", SIDES);
+        sandwich.setToasted(promptForChoice("Toasted? 1) Yes  2) No\n", 1, 2)==1);
+        //==1 asks if the option is yes and if it's true, setToasted receives it and then saves it in the toasted field, and sandwich remembers the option.
     }
 
+    private static void addMeats(Sandwich sandwich){
+        while(true){
+            String name = chooseOption("Add a meat: ", MEATS);
+            if(name == null){
+                return;
+            }
+            int answer = promptForChoice("Extra " + name + "? 1) Yes  2) No\n",1 , 2);
+            boolean extra = (answer==1);
+            sandwich.addTopping(new Meat(name, extra));
+        }
+    }
 
-    private static void checkout(Order order) {
+    private static void addCheeses(Sandwich sandwich) {
+        while (true) {
+            String name = chooseOption("Add a meat: ", MEATS);
+            if (name == null) {
+                return;
+            }
+            int answer = promptForChoice("Extra " + name + "? 1) Yes  2) No\n", 1, 2);
+            boolean extra = (answer == 1);
+            sandwich.addTopping(new Cheese(name, extra));
+        }
+    }
+
+    private static void addFreeToppings(Sandwich sandwich, String title, List<String> options){
+       while(true){
+           String name = chooseOption(title, options);
+           if (name==null){
+               return;//ends the loop
+           }
+           sandwich.addTopping(new OtherTopping(name));
+       }
+    }
+
+        private static void checkout(Order order) {
         displayOrder(order);
 // As a customer, I want to checkout so that I can then see the items in the current order.
 // asks would you like to pay and receive receipt or cancel order
