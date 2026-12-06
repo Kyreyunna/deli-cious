@@ -5,9 +5,18 @@ import java.util.List;
 
 public class Sandwich extends Item{
     private String bread;
-    private String size;
+    private int size;
     private List<Topping>toppings;
     private boolean toasted;
+
+    public Sandwich(String bread, int size){
+        this.bread=bread;
+        this.size=size;
+    }
+
+    public void addTopping(Topping topping){
+        toppings.add(topping);
+    }
 
     public String getBread() {
         return bread;
@@ -17,11 +26,11 @@ public class Sandwich extends Item{
         this.bread = bread;
     }
 
-    public String getSize() {
+    public int getSize() {
         return size;
     }
 
-    public void setSize(String size) {
+    public void setSize(int size) {
         this.size = size;
     }
 
@@ -45,11 +54,21 @@ public class Sandwich extends Item{
     @Override
     public BigDecimal getPrice() {
         //depends on size and toppings
-        return null;
+        return switch (size){
+            case 4 -> new BigDecimal("5.50");
+            case 8 -> new BigDecimal("7.00");
+            case 12 -> new BigDecimal("8.50");
+            // can't happen if the UI only passes 4, 8 or 12; fail loudly so a bug doesn't give a wrong price
+            default -> throw new IllegalStateException("Invalid: "+ size + "Please enter a size");
+        };
     }
 
     @Override
     public String getDescription() {
-        return "";
+        String text = size + " inch" + bread + " sandwich";
+        if (toasted) {
+            text += " (toasted)";
+        }
+        return text;
     }
 }

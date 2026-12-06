@@ -122,7 +122,7 @@ public class UserInterface { static final Scanner scanner = new Scanner(System.i
     }
 
 //    private static void addSandwich(Order order){
-//        int choiceDrink=promptForInt("Add Drink: Choose a drink flavor");
+//        int breadChoice=promptForChoice("Add Sandwich: Choose a size\n 1) 4 inch   2) 8 inch   3) 12 inch\n", 1, 3);
 //        System.out.println("1) Melon soda   2) Lychee soda    3) Strawberry soda");
 //        String drinkFlavor = null;
 //        //The switch stores the choice
