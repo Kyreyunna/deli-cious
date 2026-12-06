@@ -53,7 +53,7 @@ public class UserInterface { static final Scanner scanner = new Scanner(System.i
 
 
         do {
-
+        displayOrder(order);
             System.out.println(" 1) Add Sandwich 2) Add Drink 3) Add Chips 4) Checkout 0) Cancel Order");
 
             userChoice = promptForInt("Enter your selection: ");
