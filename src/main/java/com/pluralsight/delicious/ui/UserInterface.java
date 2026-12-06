@@ -1,14 +1,12 @@
 package com.pluralsight.delicious.ui;
 
-import com.pluralsight.delicious.model.Chips;
-import com.pluralsight.delicious.model.Drink;
-import com.pluralsight.delicious.model.Item;
-import com.pluralsight.delicious.model.Order;
+import com.pluralsight.delicious.model.*;
 
 import java.util.List;
 import java.util.Scanner;
 
-public class UserInterface { static final Scanner scanner = new Scanner(System.in);
+public class UserInterface {
+    static final Scanner scanner = new Scanner(System.in);
 
     // asks until the user types a whole number
     private static int promptForInt(String prompt) {
@@ -22,6 +20,7 @@ public class UserInterface { static final Scanner scanner = new Scanner(System.i
             }
         }
     }
+
     // asks until the user types a whole number from low to high
 // every numbered question calls this, so the range check only has to be fixed in one place
     private static int promptForChoice(String prompt, int low, int high) {
@@ -34,6 +33,7 @@ public class UserInterface { static final Scanner scanner = new Scanner(System.i
         }
     }
 
+
     public static void runHomeScreen() {
 
         int userChoice;
@@ -41,19 +41,19 @@ public class UserInterface { static final Scanner scanner = new Scanner(System.i
         System.out.println("WELCOME TO DELI-CIOUS");
 
 
-            do {
+        do {
 
-                System.out.println("1) New order\n0) Exit");
+            System.out.println("1) New order\n0) Exit");
 
-                userChoice = promptForInt("Enter your selection: ");//removed toLowercase and trim
+            userChoice = promptForInt("Enter your selection: ");//removed toLowercase and trim
 
-                switch (userChoice) {
-                    case 1 -> runOrderScreen();
-                    case 0 -> System.out.println("Goodbye!");
-                    default -> System.out.println("Invalid input. Please choose from one of the options listed above.");
-                }
+            switch (userChoice) {
+                case 1 -> runOrderScreen();
+                case 0 -> System.out.println("Goodbye!");
+                default -> System.out.println("Invalid input. Please choose from one of the options listed above.");
+            }
 
-            } while (userChoice != 0);//removed string
+        } while (userChoice != 0);//removed string
 
     }
 
@@ -63,7 +63,7 @@ public class UserInterface { static final Scanner scanner = new Scanner(System.i
 
 
         do {
-        displayOrder(order);
+            displayOrder(order);
             System.out.println(" 1) Add Sandwich 2) Add Drink 3) Add Chips 4) Checkout 0) Cancel Order");
 
             userChoice = promptForInt("Enter your selection: ");
@@ -73,14 +73,14 @@ public class UserInterface { static final Scanner scanner = new Scanner(System.i
                 case 2 -> addDrink(order);
                 case 3 -> {
 //              In Add Chips, turn the number into a Chips with that type and add it to the order.
-                //instead I should use a method here for adding chips to an order
-                addChips(order);
+                    //instead I should use a method here for adding chips to an order
+                    addChips(order);
                 }
                 case 4 -> checkout(order);
                 case 0 -> System.out.println("Returning to Home Screen...");
                 default -> System.out.println("Invalid input. Please choose from one of the options listed above.");
             }
-        } while (userChoice!=0);
+        } while (userChoice != 0);
     }
 
     private static void addChips(Order order) {
@@ -121,63 +121,62 @@ public class UserInterface { static final Scanner scanner = new Scanner(System.i
         order.add(new Drink(drinkSize, drinkFlavor));
     }
 
-//    private static void addSandwich(Order order){
-//        int breadChoice=promptForChoice("Add Sandwich: Choose a size\n 1) 4 inch   2) 8 inch   3) 12 inch\n", 1, 3);
-//        System.out.println("1) Melon soda   2) Lychee soda    3) Strawberry soda");
-//        String drinkFlavor = null;
-//        //The switch stores the choice
-//        switch(choiceDrink){
-//            case 1 -> drinkFlavor = "Melon soda";
-//            case 2 -> drinkFlavor = "Lychee soda";
-//            case 3 -> drinkFlavor = "Strawberry soda";
-//            default -> System.out.println("Please choose a drink flavor from the options");
-//        }
-//
-//        int userChoiceChips=promptForInt("Add Drink: Choose a drink size");
-//        System.out.println("1) Large   2) Medium   3) Small");
-//        String drinkSize = null;
-//        //The switch stores the choice
-//        switch(userChoiceChips){
-//            case 1 -> drinkSize = "Large";
-//            case 2 -> drinkSize = "Medium";
-//            case 3 -> drinkSize = "Small";
-//            default -> System.out.println("Please choose a drink size from the options");
-//        }
-//        if(drinkSize!= null&&drinkFlavor!= null){
-////  puts the choice into the drink item and puts the drink item into the order
-//            order.add(new Drink(drinkSize,drinkFlavor));
-//        }
-//
-//    }
+    private static void addSandwich(Order order) {
+        int breadChoice = promptForChoice("Add Sandwich: Choose a bread\n 1)White   2) Wheat   3) Rye   4)Wrap \n", 1, 4);
 
-private static void checkout(Order order) {
-    displayOrder(order);
+        String bread = null;
+        //The switch stores the choice
+        switch (breadChoice) {
+            case 1 -> bread = "White";
+            case 2 -> bread = "Wheat";
+            case 3 -> bread = "Rye";
+            case 4 -> bread = "Wrap";
+        }
+
+        int sizeChoice = promptForChoice("Add Sandwich: Choose a size\n 1)4 inch   2) 8 inch   3) 12 inch\n", 1, 3);
+        int size = 0;
+        //The switch stores the choice
+        switch (sizeChoice) {
+            case 1 -> size = 4;
+            case 2 -> size = 8;
+            case 3 -> size = 12;
+        }
+
+        order.add(new Sandwich(bread, size));
+    }
+
+
+    private static void checkout(Order order) {
+        displayOrder(order);
 // As a customer, I want to checkout so that I can then see the items in the current order.
 // asks would you like to pay and receive receipt or cancel order
-int choiceCheckout=promptForInt("Checkout: would you like to pay and receive receipt or cancel order?\n 1)Pay 2)Cancel Order\n");
+        int choiceCheckout = promptForInt("Checkout: would you like to pay and receive receipt or cancel order?\n 1)Pay 2)Cancel Order\n");
 //    String choiceCheckout = null;
-    switch (choiceCheckout){
-        case 1-> System.out.println("TODO: save receipt");
-        case 2-> System.out.println("Order cancelled");
-        default -> System.out.println("Invalid input. Please choose from the options");
+        switch (choiceCheckout) {
+            case 1 -> System.out.println("TODO: save receipt");
+            case 2 -> System.out.println("Order cancelled");
+            default -> System.out.println("Invalid input. Please choose from the options");
+        }
+    }
+
+    private static void displayOrder(Order order) {
+        System.out.println("---Your Order---");
+//loops through items and for each item it shows the description and the price
+        for (Item item : order.getItems()) {
+            System.out.println(item.getDescription() + " $" + item.getPrice());
+            System.out.println("Total: $" + order.getTotal());
+        }
     }
 }
 
-private static void displayOrder(Order order) {
-    System.out.println("---Your Order---");
-//loops through items and for each item it shows the description and the price
-    for (Item item : order.getItems()) {
-        System.out.println(item.getDescription() + " $" + item.getPrice());
-        System.out.println("Total: $" + order.getTotal());
-    }
-}
 
 //    private static void pressEnterToContinue() {
 //        System.out.println();
 //        System.out.println("Press enter to return to the menu...");
 //        App.scanner.nextLine();
 //    }
-}
+
+
 
 
 
