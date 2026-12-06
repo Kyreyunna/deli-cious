@@ -22,7 +22,17 @@ public class UserInterface { static final Scanner scanner = new Scanner(System.i
             }
         }
     }
-
+    // asks until the user types a whole number from low to high
+// every numbered question calls this, so the range check only has to be fixed in one place
+    private static int promptForChoice(String prompt, int low, int high) {
+        while (true) {
+            int choice = promptForInt(prompt);
+            if (choice >= low && choice <= high) {
+                return choice;
+            }
+            System.out.println("Please choose a number from " + low + " to " + high + ".");
+        }
+    }
 
     public static void runHomeScreen() {
 
@@ -73,47 +83,42 @@ public class UserInterface { static final Scanner scanner = new Scanner(System.i
         } while (userChoice!=0);
     }
 
-    private static void addChips(Order order){
-        int userChoiceChips=promptForInt("Add Chips: Choose a chip type\n 1) Cheeto Puffs   2) Chocolate Turtle   3) Shrimp\n");
+    private static void addChips(Order order) {
+        int chipChoice = promptForChoice(
+                "Add Chips: Choose a chip type\n 1) Cheeto Puffs   2) Chocolate Turtle   3) Shrimp\n", 1, 3);
+
         String chipType = null;
-        //The switch stores the choice
-        switch(userChoiceChips){
+        switch (chipChoice) {
             case 1 -> chipType = "Cheeto Puffs";
             case 2 -> chipType = "Chocolate Turtle";
             case 3 -> chipType = "Shrimp";
-            default -> System.out.println("Please choose a chip type from the options");
         }
-        if(chipType!= null){
-//  puts the choice into the chips item and puts the chips item into the order
+
         order.add(new Chips(chipType));
-        }
     }
 
-    private static void addDrink(Order order){
-        int choiceDrink=promptForInt("Add Drink: Choose a drink flavor\n 1) Melon soda   2) Lychee soda    3) Strawberry soda\n");
+    private static void addDrink(Order order) {
+        int flavorChoice = promptForChoice(
+                "Add Drink: Choose a drink flavor\n 1) Melon soda   2) Lychee soda   3) Strawberry soda\n", 1, 3);
+
         String drinkFlavor = null;
-        //The switch stores the choice
-        switch(choiceDrink){
+        switch (flavorChoice) {
             case 1 -> drinkFlavor = "Melon soda";
             case 2 -> drinkFlavor = "Lychee soda";
             case 3 -> drinkFlavor = "Strawberry soda";
-            default -> System.out.println("Please choose a drink flavor from the options");
         }
 
-        int userChoiceChips=promptForInt("Add Drink: Choose a drink size\n 1) Large   2) Medium   3) Small\n");
+        int sizeChoice = promptForChoice(
+                "Add Drink: Choose a drink size\n 1) Large   2) Medium   3) Small\n", 1, 3);
+
         String drinkSize = null;
-        //The switch stores the choice
-        switch(userChoiceChips){
+        switch (sizeChoice) {
             case 1 -> drinkSize = "Large";
             case 2 -> drinkSize = "Medium";
             case 3 -> drinkSize = "Small";
-            default -> System.out.println("Please choose a drink size from the options");
-        }
-        if(drinkSize!= null&&drinkFlavor!= null){
-//  puts the choice into the drink item and puts the drink item into the order
-            order.add(new Drink(drinkSize,drinkFlavor));
         }
 
+        order.add(new Drink(drinkSize, drinkFlavor));
     }
 
 //    private static void addSandwich(Order order){
