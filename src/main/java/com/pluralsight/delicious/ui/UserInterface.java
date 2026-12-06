@@ -8,7 +8,11 @@ import java.util.Scanner;
 public class UserInterface {
     static final Scanner scanner = new Scanner(System.in);
 
-
+    private static final List<String> MEATS= List.of("Steak", "Ham", "Salami", "Roast beef", "Chicken", "Bacon");
+    private static final List<String> CHEESES= List.of("American", "Provolone", "Cheddar", "Swiss");
+    private static final List<String> REGULAR_TOPPINGS= List.of("Lettuce", "Peppers", "Onions", "Tomatoes", "Jalapenos", "Cucumbers", "Pickles", "Guacamole", "Mushrooms");
+    private static final List<String> SAUCES= List.of("Mayo", "Mustard", "Ketchup", "Italian", "Thousand Island", "Vinaigrette");
+    private static final List<String> SIDES= List.of("Au jus", "Sauce");
 
     // asks until the user types a whole number
     private static int promptForInt(String prompt) {
