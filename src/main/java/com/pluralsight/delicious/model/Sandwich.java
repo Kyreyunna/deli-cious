@@ -22,25 +22,13 @@ public class Sandwich extends Item{
         return bread;
     }
 
-    public void setBread(String bread) {
-        this.bread = bread;
-    }
-
     public int getSize() {
         return size;
-    }
-
-    public void setSize(int size) {
-        this.size = size;
     }
 
     public List<Topping> getToppings() {
 //  loops over its toppings list adding each topping's name.
         return toppings;
-    }
-
-    public void setToppings(List<Topping> toppings) {
-        this.toppings = toppings;
     }
 
     public boolean isToasted() {
