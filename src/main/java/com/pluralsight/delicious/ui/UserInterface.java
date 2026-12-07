@@ -1,5 +1,6 @@
 package com.pluralsight.delicious.ui;
 
+import com.pluralsight.delicious.data.ReceiptWriter;
 import com.pluralsight.delicious.model.*;
 
 import java.util.List;
@@ -102,7 +103,11 @@ public class UserInterface {
                     //instead I should use a method here for adding chips to an order
                     addChips(order);
                 }
-                case 4 -> checkout(order);
+                case 4 -> {
+                    if(checkout(order)){
+                      userChoice= 0;
+                    }
+                }
                 case 0 -> System.out.println("Returning to Home Screen...");
                 default -> System.out.println("Invalid input. Please choose from one of the options listed above.");
             }
@@ -211,18 +216,26 @@ public class UserInterface {
            sandwich.addTopping(new OtherTopping(name));
        }
     }
-
-        private static void checkout(Order order) {
-        displayOrder(order);
-// As a customer, I want to checkout so that I can then see the items in the current order.
-// asks would you like to pay and receive receipt or cancel order
-        int choiceCheckout = promptForInt("Checkout: would you like to pay and receive receipt or cancel order?\n 1)Pay 2)Cancel Order\n");
-//    String choiceCheckout = null;
-        switch (choiceCheckout) {
-            case 1 -> System.out.println("TODO: save receipt");
-            case 2 -> System.out.println("Order cancelled");
-            default -> System.out.println("Invalid input. Please choose from the options");
+//Order screen doesn't need to know which one they picked. It only needs a yes/no answer to "is this order finished?"
+        private static boolean checkout(Order order) {
+        if (order.getItems().isEmpty()) {
+            System.out.println("Your order is empty, please add a sandwich, drink, or chips.");
+            return false;
         }
+
+        displayOrder(order);
+
+// asks would you like to confirm and receive receipt or cancel order
+        int choiceCheckout = promptForChoice("Checkout: would you like to pay and receive receipt or cancel order?\n 1)Confirm 2)Cancel Order\n", 1, 2);
+
+        if (choiceCheckout==1){
+        new ReceiptWriter().save(order);
+            System.out.println("Thank you! Your receipt has been saved");
+        }
+        else{
+            System.out.println("Order cancelled.");
+        }
+        return true;
     }
 
     private static void displayOrder(Order order) {

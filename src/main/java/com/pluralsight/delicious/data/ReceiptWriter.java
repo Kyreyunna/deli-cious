@@ -1,92 +1,39 @@
 package com.pluralsight.delicious.data;
 
+import com.pluralsight.delicious.model.Item;
 import com.pluralsight.delicious.model.Order;
 
-import java.io.BufferedReader;
-import java.io.BufferedWriter;
-import java.io.FileReader;
-import java.io.IOException;
+import java.io.*;
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
-//public class ReceiptWriter {
-//    public Order getReceipt() {
-//
-//        Order List<Item>items = null;
+public class ReceiptWriter {
+    public void save(Order order) {
+        LocalDateTime now = LocalDateTime.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss");
+        String timeStamp = now.format(formatter);
+        String fileName = "receipts/" + timeStamp + ".txt";
+//builds the path: the receipts folder, then the timestamp, then .txt.
+        try{
+            FileWriter fileWriter = new FileWriter(fileName);
+            BufferedWriter writer = new BufferedWriter(fileWriter);
 
-//        try {
-//            BufferedReader reader = new BufferedReader(new FileReader("inventory.csv"));
-//
-//            String line = reader.readLine();
-//
-//            if (line != null) {
-//                String[] dealershipInfo = line.split("\\|");
-//
-//                String name = dealershipInfo[0];
-//                String address = dealershipInfo[1];
-//                String phone = dealershipInfo[2];
-//
-//                dealership = new Dealership(name, address, phone);
-//            }
-//
-//            while ((line = reader.readLine()) != null) {
-//
-//                if (!line.isBlank()) {
-//
-//                    String[] parts = line.split("\\|");
-//
-//                    int vin = Integer.parseInt(parts[0]);
-//                    int year = Integer.parseInt(parts[1]);
-//                    String make = parts[2];
-//                    String model = parts[3];
-//                    String type = parts[4];
-//                    String color = parts[5];
-//                    int odometer = Integer.parseInt(parts[6]);
-//                    BigDecimal price = new BigDecimal(parts[7]);
-//
-//                    Vehicle vehicle = new Vehicle(vin, year, make, model, type, color, odometer, price);
-//
-//                    dealership.addVehicle(vehicle);
-//                }
-//            }
-//
-//            reader.close();
-//
-//        } catch (IOException e) {
-//            System.out.println("Error reading inventory file.");
-//        }
-//
-//        return dealership;
-//    }
-//
-//    public void saveDealership(Dealership dealership) {
-//        try {
-//            BufferedWriter writer = new BufferedWriter(new FileWriter("inventory.csv"));
-//
-//
-//            writer.write(dealership.getName() + "|" + dealership.getAddress() + "|" + dealership.getPhone());
-//
-//            writer.newLine();
-//
-//
-//            for (Vehicle vehicle : dealership.getAllVehicles()) {
-//
-//                writer.write(vehicle.getVin() + "|" +
-//                        vehicle.getYear() + "|" +
-//                        vehicle.getMake() + "|" +
-//                        vehicle.getModel() + "|" +
-//                        vehicle.getVehicleType() + "|" +
-//                        vehicle.getColor() + "|" +
-//                        vehicle.getOdometer() + "|" +
-//                        vehicle.getPrice());
-//
-//                writer.newLine();
-//            }
-//
-//            writer.close();
-//
-//        } catch (IOException e) {
-//            System.out.println("Error saving dealership inventory.");
-//        }
-//    }
-//}
+        writer.write("DELI-CIOUS RECEIPT");
+        writer.newLine();
+
+        for(Item item : order.getItems()) {
+            writer.write(item.getDescription() + " $" + item.getPrice());
+            writer.newLine();
+        }
+            writer.write("Total: $" + order.getTotal());
+            writer.newLine();
+
+            writer.close();
+
+        } catch (IOException e) {
+            System.out.println("Error saving the receipt.");
+        }
+    }
+}
 
