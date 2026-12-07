@@ -1,12 +1,13 @@
 package com.pluralsight.delicious.model;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 
 public class Sandwich extends Item{
     private String bread;
     private int size;
-    private List<Topping>toppings;
+    private List<Topping> toppings = new ArrayList<>();
     private boolean toasted;
 
     public Sandwich(String bread, int size){

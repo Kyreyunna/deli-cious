@@ -32,7 +32,7 @@ public class ReceiptWriter {
             writer.close();
 
         } catch (IOException e) {
-            System.out.println("Error saving the receipt.");
+            System.out.println("Error saving the receipt: " + e.getMessage());
         }
     }
 }

@@ -96,7 +96,7 @@ public class UserInterface {
             userChoice = promptForInt("Enter your selection: ");
 
             switch (userChoice) {
-                case 1 -> System.out.println("TODO: Add Sandwich");
+                case 1 -> addSandwich(order);
                 case 2 -> addDrink(order);
                 case 3 -> {
 //              In Add Chips, turn the number into a Chips with that type and add it to the order.
@@ -181,6 +181,7 @@ public class UserInterface {
         addFreeToppings(sandwich, "Add a side: ", SIDES);
         sandwich.setToasted(promptForChoice("Toasted? 1) Yes  2) No\n", 1, 2)==1);
         //==1 asks if the option is yes and if it's true, setToasted receives it and then saves it in the toasted field, and sandwich remembers the option.
+        order.add(sandwich);
     }
 
     private static void addMeats(Sandwich sandwich){
@@ -197,7 +198,7 @@ public class UserInterface {
 
     private static void addCheeses(Sandwich sandwich) {
         while (true) {
-            String name = chooseOption("Add a meat: ", MEATS);
+            String name = chooseOption("Add a cheese: ", CHEESES);
             if (name == null) {
                 return;
             }
