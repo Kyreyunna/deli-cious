@@ -23,7 +23,7 @@ public class Meat implements Topping{
     @Override
     public String getName() {
         if (extra){
-            return "extra" + name;
+            return "extra " + name;
         }
         return name;
     }

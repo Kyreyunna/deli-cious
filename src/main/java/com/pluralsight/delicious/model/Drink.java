@@ -15,8 +15,7 @@ public class Drink extends Item {
     @Override
     public BigDecimal getPrice() {
         //the price depends on the size so we don't need a price field because it's derived from size.
-        switch
-        (size.toLowerCase()) {
+        switch (size.toLowerCase()) {
             case "small" -> {
                 return new BigDecimal("2.00");
             }
@@ -28,8 +27,8 @@ public class Drink extends Item {
                 return new BigDecimal("3.00");
             }
             default ->
-                    //if the object (drink) is in a state where this operation doesn't make sense.
-                throw new IllegalStateException("Unknown drink size: "+size);
+                //if the object (drink) is in a state where this operation doesn't make sense.
+                    throw new IllegalStateException("Unknown drink size: " + size);
 
 
         }
@@ -40,19 +39,4 @@ public class Drink extends Item {
         return "Drink: " + size + flavor;
     }
 
-    public String getSize() {
-        return size;
-    }
-
-    public void setSize(String size) {
-        this.size = size;
-    }
-
-    public String getFlavor() {
-        return flavor;
-    }
-
-    public void setFlavor(String flavor) {
-        this.flavor = flavor;
-    }
 }

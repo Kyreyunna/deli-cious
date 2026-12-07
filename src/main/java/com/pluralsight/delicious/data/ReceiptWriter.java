@@ -4,12 +4,11 @@ import com.pluralsight.delicious.model.Item;
 import com.pluralsight.delicious.model.Order;
 
 import java.io.*;
-import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 public class ReceiptWriter {
-    public void save(Order order) {
+    public boolean save(Order order) {
         LocalDateTime now = LocalDateTime.now();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss");
         String timeStamp = now.format(formatter);
@@ -30,10 +29,12 @@ public class ReceiptWriter {
             writer.newLine();
 
             writer.close();
-
+            return true;
         } catch (IOException e) {
             System.out.println("Error saving the receipt: " + e.getMessage());
+            return false;
         }
     }
+
 }
 

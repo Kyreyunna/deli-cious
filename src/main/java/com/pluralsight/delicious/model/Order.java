@@ -3,9 +3,10 @@ package com.pluralsight.delicious.model;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+
 //holds everything the customer adds, and works out the total
 public class Order {
-    private List<Item>items = new ArrayList<>();
+    private List<Item> items = new ArrayList<>();
 
     public Order(List<Item> items) {
         this.items = items;

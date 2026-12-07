@@ -7,16 +7,16 @@ import java.util.List;
 import java.util.Scanner;
 
 public class UserInterface {
-    static final Scanner scanner = new Scanner(System.in);
+    final Scanner scanner = new Scanner(System.in);
 
-    private static final List<String> MEATS= List.of("Steak", "Ham", "Salami", "Roast beef", "Chicken", "Bacon");
-    private static final List<String> CHEESES= List.of("American", "Provolone", "Cheddar", "Swiss");
-    private static final List<String> REGULAR_TOPPINGS= List.of("Lettuce", "Peppers", "Onions", "Tomatoes", "Jalapenos", "Cucumbers", "Pickles", "Guacamole", "Mushrooms");
-    private static final List<String> SAUCES= List.of("Mayo", "Mustard", "Ketchup", "Italian", "Thousand Island", "Vinaigrette");
-    private static final List<String> SIDES= List.of("Au jus", "Sauce");
+    private static final List<String> MEATS = List.of("Steak", "Ham", "Salami", "Roast beef", "Chicken", "Bacon");
+    private static final List<String> CHEESES = List.of("American", "Provolone", "Cheddar", "Swiss");
+    private static final List<String> REGULAR_TOPPINGS = List.of("Lettuce", "Peppers", "Onions", "Tomatoes", "Jalapenos", "Cucumbers", "Pickles", "Guacamole", "Mushrooms");
+    private static final List<String> SAUCES = List.of("Mayo", "Mustard", "Ketchup", "Italian", "Thousand Island", "Vinaigrette");
+    private static final List<String> SIDES = List.of("Au jus", "Sauce");
 
     // asks until the user types a whole number
-    private static int promptForInt(String prompt) {
+    private int promptForInt(String prompt) {
         while (true) {
             System.out.print(prompt);
             try {
@@ -30,7 +30,7 @@ public class UserInterface {
 
     // asks until the user types a whole number from low to high
 // every numbered question calls this, so the range check only has to be fixed in one place
-    private static int promptForChoice(String prompt, int low, int high) {
+    private int promptForChoice(String prompt, int low, int high) {
         while (true) {
             int choice = promptForInt(prompt);
             if (choice >= low && choice <= high) {
@@ -39,8 +39,9 @@ public class UserInterface {
             System.out.println("Please choose a number from " + low + " to " + high + ".");
         }
     }
-//each topping will use this method so there's no need to write a "show the list and read a pick" method for each kind of topping
-    private static String chooseOption(String title, List<String> options ) {
+
+    //each topping will use this method so there's no need to write a "show the list and read a pick" method for each kind of topping
+    private String chooseOption(String title, List<String> options) {
         System.out.println(title);
 //number holds the menu number for the line about to be printed. It's a counter that
 //starts at 1 and goes up by 1 each time around the loop
@@ -61,7 +62,7 @@ public class UserInterface {
     }
 
 
-    public static void runHomeScreen() {
+    public void runHomeScreen() {
 
         int userChoice;
 
@@ -84,7 +85,7 @@ public class UserInterface {
 
     }
 
-    public static void runOrderScreen() {
+    public void runOrderScreen() {
         Order order = new Order();
         int userChoice;
 
@@ -98,14 +99,12 @@ public class UserInterface {
             switch (userChoice) {
                 case 1 -> addSandwich(order);
                 case 2 -> addDrink(order);
-                case 3 -> {
-//              In Add Chips, turn the number into a Chips with that type and add it to the order.
+                case 3 ->
                     //instead I should use a method here for adding chips to an order
                     addChips(order);
-                }
                 case 4 -> {
-                    if(checkout(order)){
-                      userChoice= 0;
+                    if (checkout(order)) {
+                        userChoice = 0;
                     }
                 }
                 case 0 -> System.out.println("Returning to Home Screen...");
@@ -114,7 +113,7 @@ public class UserInterface {
         } while (userChoice != 0);
     }
 
-    private static void addChips(Order order) {
+    private void addChips(Order order) {
         int chipChoice = promptForChoice(
                 "Add Chips: Choose a chip type\n 1) Cheeto Puffs   2) Chocolate Turtle   3) Shrimp\n", 1, 3);
 
@@ -128,7 +127,7 @@ public class UserInterface {
         order.add(new Chips(chipType));
     }
 
-    private static void addDrink(Order order) {
+    private void addDrink(Order order) {
         int flavorChoice = promptForChoice(
                 "Add Drink: Choose a drink flavor\n 1) Melon soda   2) Lychee soda   3) Strawberry soda\n", 1, 3);
 
@@ -152,7 +151,7 @@ public class UserInterface {
         order.add(new Drink(drinkSize, drinkFlavor));
     }
 
-    private static void addSandwich(Order order) {
+    private void addSandwich(Order order) {
         int breadChoice = promptForChoice("Add Sandwich: Choose a bread\n 1)White   2) Wheat   3) Rye   4)Wrap \n", 1, 4);
 
         String bread = null;
@@ -179,24 +178,24 @@ public class UserInterface {
         addFreeToppings(sandwich, "Add a regular topping: ", REGULAR_TOPPINGS);
         addFreeToppings(sandwich, "Add a sauce: ", SAUCES);
         addFreeToppings(sandwich, "Add a side: ", SIDES);
-        sandwich.setToasted(promptForChoice("Toasted? 1) Yes  2) No\n", 1, 2)==1);
+        sandwich.setToasted(promptForChoice("Toasted? 1) Yes  2) No\n", 1, 2) == 1);
         //==1 asks if the option is yes and if it's true, setToasted receives it and then saves it in the toasted field, and sandwich remembers the option.
         order.add(sandwich);
     }
 
-    private static void addMeats(Sandwich sandwich){
-        while(true){
+    private void addMeats(Sandwich sandwich) {
+        while (true) {
             String name = chooseOption("Add a meat: ", MEATS);
-            if(name == null){
+            if (name == null) {
                 return;
             }
-            int answer = promptForChoice("Extra " + name + "? 1) Yes  2) No\n",1 , 2);
-            boolean extra = (answer==1);
+            int answer = promptForChoice("Extra " + name + "? 1) Yes  2) No\n", 1, 2);
+            boolean extra = (answer == 1);
             sandwich.addTopping(new Meat(name, extra));
         }
     }
 
-    private static void addCheeses(Sandwich sandwich) {
+    private void addCheeses(Sandwich sandwich) {
         while (true) {
             String name = chooseOption("Add a cheese: ", CHEESES);
             if (name == null) {
@@ -208,17 +207,18 @@ public class UserInterface {
         }
     }
 
-    private static void addFreeToppings(Sandwich sandwich, String title, List<String> options){
-       while(true){
-           String name = chooseOption(title, options);
-           if (name==null){
-               return;//ends the loop
-           }
-           sandwich.addTopping(new OtherTopping(name));
-       }
+    private void addFreeToppings(Sandwich sandwich, String title, List<String> options) {
+        while (true) {
+            String name = chooseOption(title, options);
+            if (name == null) {
+                return;//ends the loop
+            }
+            sandwich.addTopping(new OtherTopping(name));
+        }
     }
-//Order screen doesn't need to know which one they picked. It only needs a yes/no answer to "is this order finished?"
-        private static boolean checkout(Order order) {
+
+    //Order screen doesn't need to know which one they picked. It only needs a yes/no answer to "is this order finished?"
+    private boolean checkout(Order order) {
         if (order.getItems().isEmpty()) {
             System.out.println("Your order is empty, please add a sandwich, drink, or chips.");
             return false;
@@ -229,17 +229,23 @@ public class UserInterface {
 // asks would you like to confirm and receive receipt or cancel order
         int choiceCheckout = promptForChoice("Checkout: would you like to pay and receive receipt or cancel order?\n 1)Confirm 2)Cancel Order\n", 1, 2);
 
-        if (choiceCheckout==1){
-        new ReceiptWriter().save(order);
-            System.out.println("Thank you! Your receipt has been saved");
-        }
-        else{
+        if (choiceCheckout == 1) {
+            ReceiptWriter writer = new ReceiptWriter();
+            boolean saved = writer.save(order);
+
+            if (saved) {
+                System.out.println("Thank you! Your receipt has been saved");
+            } else {
+                System.out.println("Your receipt could not be saved, but your order is complete.");
+            }
+        } else {
             System.out.println("Order cancelled.");
         }
+
         return true;
     }
 
-    private static void displayOrder(Order order) {
+    private void displayOrder(Order order) {
         System.out.println("---Your Order---");
 //loops through items and for each item it shows the description and the price
         for (Item item : order.getItems()) {
@@ -248,13 +254,6 @@ public class UserInterface {
         }
     }
 }
-
-
-//    private static void pressEnterToContinue() {
-//        System.out.println();
-//        System.out.println("Press enter to return to the menu...");
-//        App.scanner.nextLine();
-//    }
 
 
 
